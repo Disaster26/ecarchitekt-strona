@@ -30,8 +30,8 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--txt);outline-offset:2px}
 
 /* ===== KOMPUTER (jak dotychczasowa strona, siatka 980 px) ===== */
-.gora{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:695px;z-index:40}
-.menu > ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,139px)}
+.gora{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:834px;z-index:40}
+.menu > ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,139px)}
 .menu > ul > li{position:relative;text-align:center}
 .menu a{display:block;font:700 16px/50px Montserrat,Arial,sans-serif;color:var(--txt);text-decoration:none;white-space:nowrap}
 .menu a:hover,.menu a[aria-current],.menu a.akt{color:var(--akt)}
@@ -91,6 +91,14 @@ p{margin:0}
 .lista li{font-size:18px;line-height:20px;min-height:var(--pitch);padding-bottom:calc(var(--pitch) - 20px)}
 .lista a{text-decoration:underline;text-underline-offset:2px}
 .lista a:hover{color:var(--akt)}
+
+.kat-start{--top:121px}
+.kafle{list-style:none;margin:54px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,300px);gap:20px;justify-content:center}
+.kafel{display:block;text-decoration:none;color:var(--txt)}
+.kafel-o{display:block;aspect-ratio:1/1;background:var(--box)}
+.kafel-t{display:block;margin-top:14px;font-size:18px;line-height:24px}
+.kafel:hover .kafel-t{text-decoration:underline;text-underline-offset:2px}
+.kafel:hover .kafel-o{background:#f0eded}
 
 /* okno projektu */
 .lb{position:fixed;inset:0;z-index:100;background:#fff;overflow:auto}
@@ -178,6 +186,9 @@ p{margin:0}
 .lista li{font-size:calc(12 * var(--u));line-height:calc(14.4 * var(--u));min-height:0;padding:0;margin:0 auto calc(13 * var(--u));max-width:calc(135 * var(--u))}
 
 .lb-w{width:auto;padding:calc(50 * var(--u)) calc(20 * var(--u)) calc(60 * var(--u))}
+.kafle{grid-template-columns:1fr;gap:calc(22 * var(--u));margin:calc(24 * var(--u)) calc(40 * var(--u)) 0}
+.kafel-o{aspect-ratio:16/10}
+.kafel-t{font-size:calc(14 * var(--u));line-height:calc(18 * var(--u));margin-top:calc(8 * var(--u))}
 .lb-obr{width:100%;height:calc(200 * var(--u))}
 .lb-t{font-size:calc(11.5 * var(--u));line-height:calc(18 * var(--u));margin-top:calc(14 * var(--u))}
 .lb-x{height:calc(20 * var(--u));line-height:calc(20 * var(--u));font-size:calc(13 * var(--u));padding:0 calc(22 * var(--u));margin-top:calc(14 * var(--u))}
@@ -204,7 +215,8 @@ p{margin:0}
 <li><a href="./">HOME</a></li>
 <li><a href="o-mnie.html">O MNIE</a></li>
 <li><a href="pracownia.html">PRACOWNIA</a></li>
-<li class="ma-pod"><a href="projekty-przemyslowe.html" class="pod-r akt" aria-haspopup="true">PROJEKTY</a><button type="button" class="pod-strz" aria-label="Rozwiń projekty" aria-expanded="false"></button><ul class="pod"><li><a href="projekty-przemyslowe.html">PRZEMYSŁOWE</a></li><li><a href="projekty-publiczne.html">PUBLICZNE</a></li><li><a href="projekty-mieszkaniowe.html">MIESZKANIOWE</a></li><li><a href="media.html" aria-current=page>MEDIA</a></li></ul></li>
+<li class="ma-pod"><a href="projekty.html" class="pod-r" aria-haspopup="true">PROJEKTY</a><button type="button" class="pod-strz" aria-label="Rozwiń projekty" aria-expanded="false"></button><ul class="pod"><li><a href="projekty-przemyslowe.html">PRZEMYSŁOWE</a></li><li><a href="projekty-publiczne.html">PUBLICZNE</a></li><li><a href="projekty-mieszkaniowe.html">MIESZKANIOWE</a></li></ul></li>
+<li><a href="media.html" aria-current=page>MEDIA</a></li>
 <li><a href="kontakt.html">KONTAKT</a></li>
 </ul>
 </nav>

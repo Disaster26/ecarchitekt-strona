@@ -16,22 +16,41 @@
   var lb = document.getElementById('lb');
   if (lb) {
     var tr = lb.querySelector('.lb-tresc');
-    var otworz = function (id, zHist) {
-      var t = document.getElementById('t-' + id); if (!t) return;
+    var otwarte = false;
+    var pokaz = function (id) {
+      var t = document.getElementById('t-' + id); if (!t) return false;
       tr.innerHTML = ''; tr.appendChild(t.content.cloneNode(true));
-      lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden';
-      if (!zHist) history.replaceState(null, '', '#' + id);
+      lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden'; otwarte = true;
       lb.querySelector('.lb-x').focus({ preventScroll: true });
+      return true;
     };
+    var schowaj = function () {
+      lb.hidden = true; document.body.style.overflow = ''; otwarte = false;
+      var lu = document.getElementById('lupa'); if (lu) { lu.hidden = true; }
+    };
+    // otwarcie projektu = nowy wpis w historii, więc "Wstecz" w przeglądarce zamyka okno jak ZAMKNIJ
+    var otworz = function (id) { if (pokaz(id)) history.pushState({ lb: id }, '', '#' + id); };
     var zamknij = function () {
-      lb.hidden = true; document.body.style.overflow = '';
-      history.replaceState(null, '', location.pathname + location.search);
+      if (!otwarte) return;
+      if (history.state && history.state.lb) history.back();
+      else { schowaj(); history.replaceState(null, '', location.pathname + location.search); }
     };
+    window.addEventListener('popstate', function () {
+      var id = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '';
+      if (id && document.getElementById('t-' + id)) pokaz(id); else schowaj();
+    });
     document.querySelectorAll('[data-lb]').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); otworz(a.dataset.lb); });
     });
     lb.querySelector('.lb-x').addEventListener('click', zamknij);
-    if (location.hash.length > 1) otworz(decodeURIComponent(location.hash.slice(1)), true);
+    if (location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (document.getElementById('t-' + h)) {
+        // wejście z linku do projektu: pod spodem lista działu, żeby "Wstecz" wracało do listy
+        history.replaceState(null, '', location.pathname + location.search);
+        otworz(h);
+      }
+    }
 
     // powiększenie rysunku w pełnej rozdzielczości
     var lupa = document.getElementById('lupa'), li = lupa.querySelector('img'), lp = lupa.querySelector('.lupa-p');
@@ -45,7 +64,7 @@
     lupa.querySelector('.lupa-x').addEventListener('click', zl);
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      if (!lupa.hidden) zl(); else if (!lb.hidden) zamknij();
+      if (!lupa.hidden) zl(); else if (otwarte) zamknij();
     });
     var d = null;
     lp.addEventListener('mousedown', function (e) { d = { x: e.clientX, y: e.clientY, l: lp.scrollLeft, t: lp.scrollTop }; e.preventDefault(); });
