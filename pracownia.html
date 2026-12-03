@@ -74,6 +74,7 @@ p{margin:0}
 .prac{width:1060px;max-width:100%;margin:154px auto 0;display:grid;grid-template-columns:530px 530px;grid-template-rows:566px 898px;grid-template-areas:"a b" "d c"}
 .prac-a{grid-area:a;overflow:hidden}.prac-b{grid-area:b}.prac-c{grid-area:c;overflow:hidden}.prac-d{grid-area:d}
 .prac-a img,.prac-c img{width:100%;height:100%;object-fit:cover}
+.prac-c img{object-position:50% 40%}
 .prac-b,.prac-d{background:var(--box)}
 .prac-b{padding-top:139px}
 .prac-b h2{font-size:50px;line-height:56px;text-align:center;padding-left:50px;margin-bottom:27px}
@@ -169,7 +170,9 @@ p{margin:0}
 .omnie-h{font-size:calc(19 * var(--u));line-height:calc(21 * var(--u));margin:calc(14 * var(--u)) 0 calc(16 * var(--u))}
 .omnie-t{width:auto;margin:0 calc(20 * var(--u));font-size:calc(13 * var(--u));line-height:calc(18.2 * var(--u))}
 .omnie .film{margin-top:calc(12 * var(--u))}
-.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));grid-template-columns:repeat(min(var(--n),3),1fr)}
+/* telefon: po 3 w rzędzie, niepełny rząd wyśrodkowany */
+.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));display:flex;flex-wrap:wrap;justify-content:center}
+.pas li{width:calc((100% - 2 * 6 * var(--u)) / 3)}
 .film{width:100%}
 .film-t{font-size:calc(11 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u)) calc(16 * var(--u))}
 .film-p{width:calc(44 * var(--u));height:calc(31 * var(--u));margin:calc(-15.5 * var(--u)) 0 0 calc(-22 * var(--u));border-radius:calc(8 * var(--u))}
@@ -180,7 +183,8 @@ p{margin:0}
 .prac-b{padding:calc(14 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u))}
 .prac-b h2{font-size:calc(20 * var(--u));line-height:calc(22 * var(--u));padding:0;margin-bottom:calc(15 * var(--u))}
 .prac-b p{margin:0;font-size:calc(16 * var(--u));line-height:calc(25.6 * var(--u))}
-.prac-c{height:calc(267 * var(--u))}
+.prac-c{height:auto;aspect-ratio:2/3}
+.prac-c img{object-position:50% 35%}
 .prac-d{padding:calc(25 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u))}
 .prac-d h1{font-size:calc(19 * var(--u));line-height:calc(21 * var(--u));margin-bottom:calc(18 * var(--u))}
 .prac-d p{font-size:calc(16 * var(--u));line-height:calc(25.6 * var(--u));text-align:justify;-webkit-hyphens:auto;hyphens:auto}
@@ -232,7 +236,7 @@ p{margin:0}
 <div class="prac">
 <div class="prac-a"><img src="img/prac-rzut-800.webp" srcset="img/prac-rzut-800.webp 800w, img/prac-rzut-1200.webp 1200w, img/prac-rzut-1600.webp 1600w" sizes="(min-width:1000px) 530px, 100vw" width="800" height="533" alt="Fragment rzutu, rysunek EC Architekt" fetchpriority="high"></div>
 <div class="prac-b"><h2>Projekty</h2><p>- projekty przemysłowe i magazynowe<br>- projekty użyteczności publicznej<br>- projekty domów jednorodzinnych<br>- projekty wnętrz</p></div>
-<div class="prac-c"><img src="img/prac-biuro-800.webp" srcset="img/prac-biuro-800.webp 800w, img/prac-biuro-1200.webp 1200w, img/prac-biuro-1800.webp 1800w, img/prac-biuro-2400.webp 2400w" sizes="(min-width:1000px) 530px, 100vw" width="800" height="533" alt="Wnętrze pracowni EC Architekt" loading="lazy" decoding="async"></div>
+<div class="prac-c"><img src="img/prac-salon-1200.webp" srcset="img/prac-salon-600.webp 600w, img/prac-salon-900.webp 900w, img/prac-salon-1200.webp 1200w, img/prac-salon-1800.webp 1800w, img/prac-salon-2400.webp 2400w" sizes="(min-width:1000px) 530px, 100vw" width="1200" height="2133" alt="Wnętrze pracowni EC Architekt" loading="lazy" decoding="async"></div>
 <div class="prac-d"><h1>Pracownia</h1><p>Marzenie. To od marzenia wszystko się zaczyna. Bez niego nie byłoby nic. Marzymy o kawałku własnej przestrzeni, o własnym domu, o własnej firmie. Zastanawiamy się, jaka będzie, jak będziemy się w niej czuć, co będziemy robić, jak będzie wyglądać. Gdy już rozgościmy się w tym marzeniu, gdy zasiane ziarno zaczyna kiełkować, przychodzi czas na realizację. Przychodzi czas na materializację marzenia. I tu pojawia się przestrzeń dla mnie, przeniesienie marzenia na papier. A zaczyna się trochę prozaicznie, od wysondowania i ustalenia potrzeb i oczekiwań Inwestora i zestawienie tego z możliwościami i potencjałem konkretnej działki w zgodzie z obowiązującymi przepisami. I tu jest ta najprzyjemniejsza część mojej pracy. Prawdziwy proces twórczy, kreacja, łamigłówki, roszady pomieszczeniami, wpisanie się przestrzeń w zgodzie z przepisami, łączenie przeznaczenia, funkcji i estetyki. Puzzle i klocki, które trzeba tak ze sobą poukładać, aby tworzyły spójną funkcjonalnie i estetycznie całość. Konsultacje z Inwestorem, aż do osiągnięcia wspólnego mianownika, bo tworzenie architektury to praca zespołowa, której integralną częścią jest również Inwestor. Po etapie twórczej kreacji przychodzi czas na prozę codziennego projektowania. Doprecyzowywania szczegółów, nasycania treścią, zgłębiania detali i koordynacji międzybranżowej, dzięki czemu może powstać kompleksowa, wielobranżowa dokumentacja niezbędna do uzyskania pozwolenia na budowę, jak i jej realizacji. Tak z grubsza wygląda proces projektowy, ale tak jak nie ma dwóch takich samych tematów, tak też za każdym razem wykazujemy się elastycznością i dopasowujemy zakres naszych działań do potrzeb Inwestora. Ale szczegóły omówimy już przy kawie, 😊 zatem zapraszam do współpracy, bo z miłą chęcią pomogę wraz z moim zespołem projektowym zrealizować Twoje marzenie.</p></div>
 </div>
 <p class="st">© 2026 ECARCHITEKT Edyta Cieślińska<br>wykonanie: <a href="https://wylinka.pl/?utm_source=ecarchitekt.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener">Wylinka</a></p>

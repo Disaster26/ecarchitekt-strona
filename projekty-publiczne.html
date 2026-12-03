@@ -74,6 +74,7 @@ p{margin:0}
 .prac{width:1060px;max-width:100%;margin:154px auto 0;display:grid;grid-template-columns:530px 530px;grid-template-rows:566px 898px;grid-template-areas:"a b" "d c"}
 .prac-a{grid-area:a;overflow:hidden}.prac-b{grid-area:b}.prac-c{grid-area:c;overflow:hidden}.prac-d{grid-area:d}
 .prac-a img,.prac-c img{width:100%;height:100%;object-fit:cover}
+.prac-c img{object-position:50% 40%}
 .prac-b,.prac-d{background:var(--box)}
 .prac-b{padding-top:139px}
 .prac-b h2{font-size:50px;line-height:56px;text-align:center;padding-left:50px;margin-bottom:27px}
@@ -169,7 +170,9 @@ p{margin:0}
 .omnie-h{font-size:calc(19 * var(--u));line-height:calc(21 * var(--u));margin:calc(14 * var(--u)) 0 calc(16 * var(--u))}
 .omnie-t{width:auto;margin:0 calc(20 * var(--u));font-size:calc(13 * var(--u));line-height:calc(18.2 * var(--u))}
 .omnie .film{margin-top:calc(12 * var(--u))}
-.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));grid-template-columns:repeat(min(var(--n),3),1fr)}
+/* telefon: po 3 w rzędzie, niepełny rząd wyśrodkowany */
+.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));display:flex;flex-wrap:wrap;justify-content:center}
+.pas li{width:calc((100% - 2 * 6 * var(--u)) / 3)}
 .film{width:100%}
 .film-t{font-size:calc(11 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u)) calc(16 * var(--u))}
 .film-p{width:calc(44 * var(--u));height:calc(31 * var(--u));margin:calc(-15.5 * var(--u)) 0 0 calc(-22 * var(--u));border-radius:calc(8 * var(--u))}
@@ -180,7 +183,8 @@ p{margin:0}
 .prac-b{padding:calc(14 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u))}
 .prac-b h2{font-size:calc(20 * var(--u));line-height:calc(22 * var(--u));padding:0;margin-bottom:calc(15 * var(--u))}
 .prac-b p{margin:0;font-size:calc(16 * var(--u));line-height:calc(25.6 * var(--u))}
-.prac-c{height:calc(267 * var(--u))}
+.prac-c{height:auto;aspect-ratio:2/3}
+.prac-c img{object-position:50% 35%}
 .prac-d{padding:calc(25 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u))}
 .prac-d h1{font-size:calc(19 * var(--u));line-height:calc(21 * var(--u));margin-bottom:calc(18 * var(--u))}
 .prac-d p{font-size:calc(16 * var(--u));line-height:calc(25.6 * var(--u));text-align:justify;-webkit-hyphens:auto;hyphens:auto}
