@@ -170,10 +170,8 @@ p{margin:0}
 .omnie-h{font-size:calc(19 * var(--u));line-height:calc(21 * var(--u));margin:calc(14 * var(--u)) 0 calc(16 * var(--u))}
 .omnie-t{width:auto;margin:0 calc(20 * var(--u));font-size:calc(13 * var(--u));line-height:calc(18.2 * var(--u))}
 .omnie .film{margin-top:calc(12 * var(--u))}
-/* telefon: jeden rząd przewijany palcem, kolejność jak na komputerze (detale między większymi kadrami) */
-.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 calc(20 * var(--u));scrollbar-width:none}
-.pas::-webkit-scrollbar{display:none}
-.pas li{flex:none;width:calc(104 * var(--u));scroll-snap-align:start}
+/* telefon: 3 zdjęcia w jednym rzędzie (04.12) */
+.pas{margin-top:calc(16 * var(--u));padding:0 calc(20 * var(--u));gap:calc(6 * var(--u));grid-template-columns:repeat(min(var(--n),3),1fr)}
 .film{width:100%}
 .film-t{font-size:calc(11 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u)) calc(16 * var(--u))}
 .film-p{width:calc(44 * var(--u));height:calc(31 * var(--u));margin:calc(-15.5 * var(--u)) 0 0 calc(-22 * var(--u));border-radius:calc(8 * var(--u))}
